@@ -1,0 +1,18 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 依赖与构建产物（本项目零依赖，正常不会有）
+node_modules/
+dist/
+*.log
+
+# 本地预览临时文件
+.serve/
+
+# 本机推送辅助脚本（只在本地用，不随仓库上传）
+一键推送.bat
+push.ps1

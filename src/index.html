@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F4F0E6">
+<meta name="description" content="空气乐队 · 扫码进房，十秒钟一起奏完一首歌">
+<title>空气乐队 · 一起奏完一首歌</title>
+<link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+
+<!-- ================= 01 选歌 ================= -->
+<section id="song-view" class="view paper">
+  <div class="paper-grain"></div>
+  <header class="masthead">
+    <div class="seal"><img src="images/brand.png" alt="空气乐队"></div>
+    <div class="masthead-text">
+      <p class="eyebrow">AIR BAND · 多人合奏</p>
+      <h1>空气乐队</h1>
+      <p class="slogan">扫码进房，十秒钟一起奏完一首歌</p>
+    </div>
+  </header>
+
+  <div class="room-chip">房间 <b id="song-room">main</b><span class="room-dot"></span><span id="song-online">0 位就位</span></div>
+
+  <div class="section-head">
+    <span class="rule"></span>
+    <h2>今晚奏哪一首</h2>
+    <span class="count">共 3 首</span>
+  </div>
+
+  <div id="song-list" class="song-list"></div>
+
+  <div class="room-strip">
+    <div class="room-strip-head">
+      <span>本场乐手</span>
+      <span id="song-strip-count">还没有人进房</span>
+    </div>
+    <div class="avatars"><img src="images/avatars.png" alt="乐手"></div>
+    <p class="room-strip-hint">选一首歌，再挑一件乐器，大家奏的是同一首</p>
+  </div>
+</section>
+
+<!-- ================= 02 选乐器 / 房间状态 ================= -->
+<section id="pick-view" class="view paper hidden">
+  <div class="paper-grain"></div>
+
+  <header class="subhead">
+    <button id="song-back" class="text-btn" type="button">← 换首歌</button>
+    <button id="pick-back" class="text-btn hidden" type="button">← 返回演奏</button>
+    <span class="subhead-room">房间 <b id="pick-room">main</b></span>
+  </header>
+
+  <div class="now-song">
+    <img id="now-song-art" src="images/song-apple.png" alt="">
+    <div class="now-song-text">
+      <span class="now-song-label">本场曲目</span>
+      <strong id="now-song-name">小苹果</strong>
+      <span id="now-song-meta">125 BPM · C 大调</span>
+    </div>
+    <span class="now-song-badge">合奏中</span>
+  </div>
+
+  <div class="section-head">
+    <span class="rule"></span>
+    <h2>挑一件你的乐器</h2>
+    <span id="seat-count" class="count">0 / 4 席</span>
+  </div>
+
+  <div class="seat-note" id="seat-note">亮着的席位已经有人，空位随时可以加入</div>
+
+  <div id="instrument-list" class="inst-grid"></div>
+
+  <div class="pick-footer">
+    <button id="join-btn" class="join-btn" type="button">加入合奏</button>
+    <button id="switch-btn" class="join-btn hidden" type="button">就用这件乐器</button>
+    <button id="pick-cancel" class="text-btn center hidden" type="button">继续演奏</button>
+    <p class="pick-hint">光圈落到中心时轻点下方，声音会自动对齐到拍点</p>
+  </div>
+</section>
+
+<!-- ================= 03 沉浸演奏 ================= -->
+<section id="game-view" class="view game hidden">
+  <canvas id="sky"></canvas>
+  <div class="stage-grain"></div>
+
+  <header class="hud">
+    <button id="hud-instrument" class="hud-chip" type="button">
+      <span class="hud-glyph" id="hud-glyph"></span>
+      <span id="hud-inst-name">主旋律</span>
+    </button>
+    <div class="hud-center">
+      <strong id="hud-song">小苹果</strong>
+      <span id="hud-section">前奏</span>
+    </div>
+    <div class="hud-people">
+      <span class="p-dots" id="hud-dots"></span>
+      <span id="hud-players">0 位乐手</span>
+    </div>
+  </header>
+
+  <div class="chord-card" id="chord-card">
+    <span class="chord-label">当前和弦</span>
+    <strong class="chord-name" id="chord-indicator">Am</strong>
+    <span class="chord-mark"></span>
+  </div>
+
+  <div class="beat-row" id="beat-row"><i></i><i></i><i></i><i></i></div>
+
+  <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="sync-feed" id="sync-feed"></div>
+
+  <div class="play-zone" id="play-zone">
+    <div class="strings"></div>
+    <div class="zone-inst-cue" id="zone-inst-cue">
+      <span class="cue-glyph" id="cue-glyph"></span>
+      <span class="cue-text"><b id="cue-inst">主旋律</b><i id="cue-line">光圈收拢到中心，就是这一拍</i></span>
+      <span class="cue-kind" id="cue-kind">声波</span>
+    </div>
+    <div class="play-zone-copy">
+      <p class="play-title" id="play-title">跟着收拢的光圈，轻点这里</p>
+      <p class="play-sub" id="play-sub">光圈落到中心，就是这一拍</p>
+    </div>
+    <span class="zone-corner tl"></span><span class="zone-corner tr"></span>
+    <span class="zone-corner bl"></span><span class="zone-corner br"></span>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</section>
+
+<!-- ================= 曲终 ================= -->
+<section id="end-view" class="end hidden">
+  <div class="end-card">
+    <div class="end-seal"><img src="images/brand.png" alt=""></div>
+    <p class="end-eyebrow">本场演出结束</p>
+    <h2>一首歌，奏完了</h2>
+    <p id="end-sub">大家一起合奏完了一整首《小苹果》</p>
+    <button id="btn-again" class="end-btn primary" type="button">再奏一次</button>
+    <button id="btn-exit" class="end-btn" type="button">回到选歌</button>
+  </div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
